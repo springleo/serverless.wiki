@@ -37,3 +37,19 @@ To fix, follow steps as below:
 `pip3 install boto3`
 
 The output of local test will be a simple json on stdout
+
+
+### To ensure the terraform state file is persistently saved
+Use terraform backend block to specify a directory under s3 bucket on AWS
+```
+terraform {
+  backend "s3" {
+    bucket         = "serverless-framework-deployments-ap-south-1-3264d127-bbb4"
+    key            = "tfstate/terraform.tfstate"
+    region         = "ap-south-1"
+    dynamodb_table = "terraform-lock-table"
+    encrypt        = true
+  }
+}
+
+```
