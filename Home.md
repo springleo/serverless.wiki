@@ -40,7 +40,7 @@ The output of local test will be a simple json on stdout
 
 
 ### To ensure the terraform state file is persistently saved
-Use terraform backend block to specify a directory under s3 bucket on AWS
+Github workflow was unable to create and destroy infra on AWS because of unavailable terraform state file. This happens because the tfstate file was getting created on ephemeral github build agents. To avoid this, use terraform backend block to specify a directory under S3 bucket on AWS
 ```
 terraform {
   backend "s3" {
